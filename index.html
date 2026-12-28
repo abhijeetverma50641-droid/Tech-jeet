@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="TECH JEET — Learn Digital Electronics by building circuits.">
+  <link rel="manifest" href="manifest.json">
+  <title>TECH JEET</title>
+  <style>
+    *{box-sizing:border-box} body{margin:0;background:#101827;color:#f7fbff;font-family:system-ui,Arial,sans-serif}
+    header{padding:22px 18px 16px;background:#14243a;border-bottom:1px solid #30435c;display:flex;align-items:center;gap:12px}
+    .logo{width:44px;height:44px;border-radius:13px;background:#193a59;display:grid;place-items:center;color:#55c8ff;font-size:25px}
+    h1{font-size:22px;letter-spacing:1px;margin:0} .tag{font-size:11px;color:#9cb4cd;letter-spacing:2px}
+    main{max-width:720px;margin:auto;padding:18px}
+    .hero{padding:22px;border-radius:20px;background:linear-gradient(135deg,#1c3552,#14243a);border:1px solid #35506d}
+    .eyebrow{font-size:11px;color:#75d4ff;font-weight:700;letter-spacing:1.5px}
+    h2{font-size:27px;margin:8px 0} p{color:#bdcadd;line-height:1.5}
+    .price{font-size:27px;font-weight:800;margin:12px 0}
+    .pill{display:inline-block;border:1px solid #3c6688;color:#a8ddff;border-radius:20px;padding:5px 10px;font-size:12px}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+    .tile,.panel{background:#1a293c;border:1px solid #2d4058;border-radius:15px;padding:16px}
+    .tile b{display:block;margin-top:8px}.emoji{font-size:24px}
+    button{border:0;border-radius:12px;padding:12px 16px;background:#55c8ff;color:#071522;font-weight:750;font-size:14px}
+    nav{display:flex;gap:8px;position:sticky;bottom:10px;background:#18283d;border:1px solid #344b66;padding:8px;border-radius:15px;margin-top:20px}
+    nav button{flex:1;background:transparent;color:#a9bdd2} nav button.active{background:#284968;color:#fff}
+    .hidden{display:none} .lesson{padding:12px 0;border-bottom:1px solid #34445a;color:#e7f1fb}
+    footer{text-align:center;color:#8298b2;font-size:11px;padding:18px}
+  </style>
+</head>
+<body>
+<header><div class="logo">⌘</div><div><h1>TECH JEET</h1><div class="tag">LEARN BY BUILDING</div></div></header>
+<main>
+  <section id="home">
+    <div class="hero">
+      <div class="eyebrow">LEARN • BUILD • VERIFY</div>
+      <h2>Build your future.</h2>
+      <p>Theory se aage badho. Circuits khud banao.</p>
+      <span class="pill">Digital Electronics • Beginner friendly</span>
+      <div class="price">₹499 <span style="font-size:12px;font-weight:500;color:#bdcadd">— proposed course price</span></div>
+      <p>Course abhi launch nahi hua. Free demo lessons coming soon.</p>
+      <button onclick="showTab('courses')">Explore course →</button>
+    </div>
+    <h2 style="font-size:20px;margin-top:24px">What you'll learn</h2>
+    <div class="grid">
+      <div class="tile"><span class="emoji">⚡</span><b>Logic Gates</b></div>
+      <div class="tile"><span class="emoji">➕</span><b>Adders</b></div>
+      <div class="tile"><span class="emoji">🔀</span><b>Multiplexers</b></div>
+      <div class="tile"><span class="emoji">⏱️</span><b>Flip-Flops</b></div>
+      <div class="tile"><span class="emoji">🔁</span><b>Counters</b></div>
+      <div class="tile"><span class="emoji">🧩</span><b>Encoder & Decoder</b></div>
+    </div>
+    <div class="panel"><b>Our learning method</b><p style="margin-bottom:0">Circuit → Truth Table → Simulation → Verification</p></div>
+  </section>
+  <section id="courses" class="hidden">
+    <h2>My Courses</h2>
+    <div class="panel">
+      <span class="pill">COMING SOON</span>
+      <h2 style="font-size:21px">Digital Electronics Practical Course</h2>
+      <p>Beginner level • Circuit simulations • Truth tables • Practical records</p>
+      <div class="price">₹499</div>
+      <div class="lesson">01 · Logic Gates</div><div class="lesson">02 · Half & Full Adders</div>
+      <div class="lesson">03 · MUX and DEMUX</div><div class="lesson">04 · Encoder and Decoder</div>
+      <div class="lesson">05 · Flip-Flops</div><div class="lesson">06 · Counters</div>
+      <p>Payment and protected lessons are not enabled in this demo.</p>
+    </div>
+    <div class="panel" style="margin-top:12px"><b>Future learning paths</b><p>Verilog HDL • VLSI Fundamentals • FPGA</p></div>
+  </section>
+  <section id="profile" class="hidden">
+    <h2>Student Profile</h2>
+    <div class="panel"><div class="emoji">👤</div><h2 style="font-size:21px">Welcome, Learner!</h2><p>Demo profile. Login and progress tracking can be added later.</p></div>
+  </section>
+  <nav>
+    <button class="active" data-tab="home" onclick="showTab('home')">Home</button>
+    <button data-tab="courses" onclick="showTab('courses')">Courses</button>
+    <button data-tab="profile" onclick="showTab('profile')">Profile</button>
+  </nav>
+</main>
+<footer>TECH JEET · Prototype 1.0 · Not a live paid course</footer>
+<script>
+function showTab(name){
+  ['home','courses','profile'].forEach(id=>document.getElementById(id).classList.toggle('hidden',id!==name));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+</script>
+</body></html>
